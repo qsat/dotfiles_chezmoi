@@ -83,9 +83,11 @@ require("lazy").setup({
 			-- tsc: TypeScript 7 の `tsc --lsp`。lspconfig の既定が node_modules/.bin と
 			-- PATH からバイナリを探し、monorepo のルート判定まで面倒を見るので上書きしない。
 			-- leanls: 定義の実体は lsp/leanls.lua。
+			-- quint: 定義の実体は lsp/quint.lua。
 			local servers = {
 				tsc = {},
 				leanls = {},
+				quint = {},
 				lua_ls = {
 					settings = { Lua = { completion = { callSnippet = "Replace" } } },
 				},
