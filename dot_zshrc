@@ -164,3 +164,9 @@ alias tm='~/.config/scripts/tmux.sh'
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# gcloud（Homebrew の gcloud-cli）の PATH と補完
+for inc in "$HOMEBREW_PREFIX"/share/google-cloud-sdk/{path,completion}.zsh.inc; do
+    [ -f "$inc" ] && source "$inc"
+done
+unset inc
