@@ -17,6 +17,7 @@ return {
 			"c",
 			"css",
 			"diff",
+			"embedded_template", -- ERB
 			"html",
 			"java",
 			"javascript",
@@ -27,6 +28,7 @@ return {
 			"markdown_inline",
 			"pug",
 			"query",
+			"ruby",
 			"scss",
 			"sql",
 			"typescript",
@@ -51,6 +53,11 @@ return {
 				end
 				-- パーサ未インストールなら何もしない（従来の syntax にそのまま任せる）
 				if not pcall(vim.treesitter.start, ev.buf, lang) then
+					return
+				end
+				if lang == "ruby" then
+					-- Ruby は treesitter のインデントが崩れやすいので、標準の indent（syntax に依存）を使う
+					vim.bo[ev.buf].syntax = "on"
 					return
 				end
 				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"

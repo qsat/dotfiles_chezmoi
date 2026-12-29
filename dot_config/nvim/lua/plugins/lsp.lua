@@ -1,7 +1,9 @@
 -- 有効にするサーバー。既定の cmd / filetypes / root 判定は nvim-lspconfig が持つ。
 --   tsc    … TypeScript 7 の `tsc --lsp`。node_modules/.bin → PATH の順に探される
 --   eslint … JS / TS の診断（整形は format-lint.lua の conform）
-local servers = { "tsc", "eslint", "lua_ls" }
+--   ruby_lsp … Ruby / Rails。プロジェクトの Ruby ごとに `gem install ruby-lsp` で入れる。
+--              Rails アプリでは ruby-lsp-rails が自動で加わる（Gemfile への追記は不要）
+local servers = { "tsc", "eslint", "lua_ls", "ruby_lsp" }
 
 local function jump(count)
 	return function()
@@ -89,7 +91,7 @@ return {
 			})
 
 			require("mason").setup()
-			-- tsc はプロジェクトのものを使うので mason では入れない
+			-- tsc はプロジェクトのもの、ruby_lsp はプロジェクトの Ruby に合わせた gem を使うので mason では入れない
 			require("mason-lspconfig").setup({ ensure_installed = { "lua_ls", "eslint" } })
 			vim.lsp.enable(servers)
 		end,
