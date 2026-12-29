@@ -100,8 +100,8 @@ return {
 
 	{
 		"tpope/vim-fugitive",
-		lazy = true,
-		cmd = { "Git", "Gcd" },
+		-- cmd で遅延させると、初回の `:Gcd | Ack! ...`（<leader>a）で `|` 以降まで引数扱いになり失敗する
+		event = "VeryLazy",
 	},
 
 	{

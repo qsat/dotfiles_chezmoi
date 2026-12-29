@@ -160,8 +160,12 @@ return {
 
 	{
 		"mileszs/ack.vim",
-		lazy = true,
-		cmd = { "Ack", "Ackg" },
+		cmd = "Ack",
+		init = function()
+			-- 検索の実体は rg。1 行に複数回ヒットしても 1 件にまとめる（--vimgrep だと
+			-- 同じ行が重複し、Qfreplace での一括置換がやりにくい）
+			vim.g.ackprg = "rg --with-filename --line-number --column --no-heading --color=never --no-messages"
+		end,
 	},
 
 	{
