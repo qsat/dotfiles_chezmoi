@@ -25,7 +25,6 @@ if [ -f ~/.zshrc_secret ]; then
 fi
 
 alias vim=nvim
-alias awsd='sudo docker run --rm -it -v ~/.aws:/root/.aws -v $PWD:/tmp amazon/aws-cli'
 # herdr-tools（ws）: cc で claude を herdr-core で起動し、今の端末で会話する（cc に続けた引数は claude に渡る）
 if [ -f ~/ghq/github.com/qsat/sandbox/herdr-tools/ws/config/cc.sh ]; then
     source ~/ghq/github.com/qsat/sandbox/herdr-tools/ws/config/cc.sh
@@ -41,8 +40,6 @@ export FZF_DEFAULT_OPTS='
   --color fg:242,bg:234,hl:65,fg+:15,bg+:234,hl+:108
   --color info:108,prompt:109,spinner:108,pointer:168,marker:168
 '
-
-export PATH=/usr/local/git/bin:$PATH
 
 #キーバインド
 bindkey -v
@@ -83,7 +80,6 @@ setopt pushd_ignore_dups
 
 alias ll='ls -alh'
 alias less='less -qR'
-alias lesss='less -qRsS'
 
 #ビープ音ならなさない
 setopt nobeep
