@@ -1,0 +1,10 @@
+# Neovim 設定の再構成（lua/config + lua/plugins）で不要になった旧ファイル。
+# lua/plugins.lua が残ると、lazy.nvim の import = "plugins" に拾われて壊れるので必ず消す。
+.config/nvim/lua/plugins.lua
+.config/nvim/lua/base.lua
+.config/nvim/lua/option.lua
+.config/nvim/lua/keymaps.lua
+.config/nvim/lua/colors.lua
+.config/nvim/lua/statusline.lua
+.config/nvim/lua/custom
+.config/nvim/lua/kickstart

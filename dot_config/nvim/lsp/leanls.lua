@@ -1,11 +1,11 @@
 -- Lean の LSP（構文・型エラーの診断のみ）。
--- ハイライトは custom/plugins/treesitter.lua が担当しているので、ここでは触れない。
+-- ハイライトは plugins/treesitter.lua が担当しているので、ここでは触れない。
 --
 -- Neovim 0.11+ は runtimepath の `lsp/<name>.lua` をサーバー定義として読む。
--- init.lua で `leanls` を enable すると、この表がその定義になる。
--- プラグインの spec（lua/custom/plugins/）としては書かないこと。
+-- plugins/lsp.lua で `leanls` を enable すると、この表がその定義になる。
+-- プラグインの spec（lua/plugins/）としては書かないこと。
 -- nvim-lspconfig の spec を二重に宣言すると lazy.nvim がマージして、
--- init.lua 側の LSP セットアップを丸ごと上書きしてしまう。
+-- plugins/lsp.lua 側の LSP セットアップを丸ごと上書きしてしまう。
 
 ---@type vim.lsp.Config
 return {
