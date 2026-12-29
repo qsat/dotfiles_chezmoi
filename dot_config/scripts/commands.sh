@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
 
-function ghq-path() {
-    ghq list --full-path | fzf
-}
-
 function new-session-with-repo() {
 # コマンド入力中に押した場合、その入力を一時退避する（キャンセル後に復元されます）
   zle push-line
