@@ -1,0 +1,21 @@
+# Neovim 設定の再構成（lua/config + lua/plugins）で不要になった旧ファイル。
+# lua/plugins.lua が残ると、lazy.nvim の import = "plugins" に拾われて壊れるので必ず消す。
+.config/nvim/lua/plugins.lua
+.config/nvim/lua/base.lua
+.config/nvim/lua/option.lua
+.config/nvim/lua/keymaps.lua
+.config/nvim/lua/colors.lua
+.config/nvim/lua/statusline.lua
+.config/nvim/lua/custom
+.config/nvim/lua/kickstart
+.config/nvim/lsp/leanls.lua
+
+# ~/Library/Fonts に移したフォントの、ホーム直下に残る古いコピー
+RoundedMgen+1mNerdFont-Light.ttf
+RoundedMgen+1mNerdFont-Regular.ttf
+
+# 使わなくなったアプリの設定（Alacritty / ローカル LLM）
+.aider.conf.yml
+.config/alacritty/alacritty.toml
+.config/pm2/start.sh
+.config/pm2/qwen3-coder/ecosystem.config.js
