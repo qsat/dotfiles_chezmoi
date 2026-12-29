@@ -140,7 +140,7 @@ return {
 			desc = "Search: Buffer Diagnostics",
 			noremap = true,
 			function()
-				require("snacks").picker.diagnostics()
+				require("snacks").picker.diagnostics_buffer()
 			end,
 		},
 	},

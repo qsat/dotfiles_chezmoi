@@ -25,7 +25,6 @@ require("lazy").setup({
 			{ "williamboman/mason.nvim", config = true }, -- NOTE: Must be loaded before dependants
 			"williamboman/mason-lspconfig.nvim",
 			"WhoIsSethDaniel/mason-tool-installer.nvim",
-			-- { "nvim-java/nvim-java", ft = "java" },
 			-- NOTE: `opts = {}` is the same as calling `require('fidget').setup({})`
 			{ "j-hui/fidget.nvim",       opts = {} },
 			{
@@ -116,7 +115,6 @@ require("lazy").setup({
 		end,
 	},
 
-	-- require("kickstart.plugins.debug"),
 	require("kickstart.plugins.lint"),
 
 	{ import = "custom.plugins" },

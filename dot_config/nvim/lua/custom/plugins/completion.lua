@@ -51,7 +51,6 @@ return {
 					end, { "i", "s" }),
 				}),
 				sources = {
-					{ name = "copilot", group_index = 0 },
 					{ name = "nvim_lsp", group_index = 0 },
 					{
 						name = "lazydev",
@@ -61,14 +60,6 @@ return {
 					{ name = "path" },
 				},
 			})
-		end,
-	},
-	{
-		"zbirenbaum/copilot-cmp",
-		lazy = true,
-		event = "InsertEnter",
-		config = function()
-			require("copilot_cmp").setup()
 		end,
 	},
 }

@@ -54,7 +54,6 @@ local options = {
 }
 
 vim.opt.shortmess:append("c")
-vim.g.sidekick_nes = false
 
 for k, v in pairs(options) do
 	vim.opt[k] = v
@@ -66,21 +65,15 @@ vim.cmd([[
   autocmd QuickFixCmdPost *grep* cwindow
   let g:loaded_netrw = 1
   let g:loaded_netrwPlugin = 1
-  let g:netrw_banner = 0
-  let g:netrw_browse_split = 0
-  let g:netrw_altv = 1
-  let g:netrw_winsize = 25
-  " let g:vifm_replace_netrw = 1 
-  " let g:vifm_embed_term = 1
 ]])
 
 -- Highlight when yanking (copying) text
 --  Try it with `yap` in normal mode
---  See `:help vim.highlight.on_yank()`
+--  See `:help vim.hl.on_yank()`
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.on_yank()
 	end,
 })
