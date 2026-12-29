@@ -23,8 +23,8 @@ yabai -m rule --add app="^Calendar$"           manage=off
 yabai -m rule --add app="^Dictionary$"         manage=off
 yabai -m rule --add app="^Disk Utility$"       manage=off
 yabai -m rule --add app="^Simulator$"          manage=off
-yabai -m rule --add app="^System Preferences$" manage=off
-yabai -m rule --add app="^システム環境設定$"   manage=off
+yabai -m rule --add app="^System Settings$"    manage=off
+yabai -m rule --add app="^システム設定$"       manage=off
 yabai -m rule --add app=".*AnyConnect.*"       manage=off
 
 yabai -m config window_opacity               off
