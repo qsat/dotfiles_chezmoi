@@ -97,6 +97,3 @@ function git-select() {
   file="$(git diff $branch --name-only | sort | fzf)"
   git difftool -t vimdiff $branch -- $file
 }
-
-zle -N git-select
-

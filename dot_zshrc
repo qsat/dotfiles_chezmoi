@@ -35,7 +35,7 @@ alias vime='vim $(fzf)'
 alias gl="git log --graph --pretty='format:%C(yellow)%h%Creset %C(White)%cd%Creset %s %Cgreen(%an)%Creset %Cred%d%Creset' --date=iso"
 
 #エディタ
-export EDITOR=vim
+export EDITOR=nvim
 export FZF_DEFAULT_OPTS='
   --bind ctrl-j:down,ctrl-k:up
   --color fg:242,bg:234,hl:65,fg+:15,bg+:234,hl+:108
@@ -50,10 +50,6 @@ bindkey -v
 #文字コード
 export LANG=ja_JP.UTF-8
 
-#プロンプト
-autoload -Uz add-zsh-hook
-autoload -Uz colors; colors
-
 #履歴
 #履歴を保存するファイル指定
 HISTFILE="$HOME/.zsh_history"
@@ -62,9 +58,6 @@ HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000
 
-
-# 同じコマンドを連続して実行した場合、履歴に保存しない
-setopt hist_ignore_dups
 
 # 履歴の中に同じコマンドがあれば、古い方を削除して新しい方を残す
 setopt hist_ignore_all_dups
@@ -89,7 +82,6 @@ setopt auto_pushd
 setopt pushd_ignore_dups
 
 alias ll='ls -alh'
-alias lla='ls -alh'
 alias less='less -qR'
 alias lesss='less -qRsS'
 
@@ -134,10 +126,6 @@ zinit light-mode for \
 zinit ice depth"1"
 zinit ice pick"async.zsh" src"pure.zsh" # with zsh-async library that's bundled with it.
 zinit light sindresorhus/pure
-
-# 非同期処理できるようになる
-zi ice wait"1" lucid
-zi light mafredri/zsh-async
 
 # direnv
 zinit ice atinit'eval "$(direnv hook zsh)"'
