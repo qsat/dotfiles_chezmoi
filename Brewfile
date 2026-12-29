@@ -18,6 +18,7 @@ brew "nkf"
 brew "pngquant"
 brew "python@3.11"
 brew "ripgrep"
+brew "the_silver_searcher"
 brew "tmux"
 brew "trash", link: true
 brew "tree"
