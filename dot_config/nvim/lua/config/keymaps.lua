@@ -31,5 +31,4 @@ keymap("n", "<Leader>a", ":Gcd <bar> Ack!<Space>", { noremap = true })
 keymap("t", "<ESC><ESC>", [[<C-\><C-n>]], term_opts)
 keymap("i", "jj", "<ESC>", opts)
 
--- Open diagnostic [Q]uickfix list
 vim.keymap.set("n", "<leader>sq", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })

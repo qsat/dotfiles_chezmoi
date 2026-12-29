@@ -1,5 +1,5 @@
 return {
-	{ -- Autocompletion
+	{
 		"hrsh7th/nvim-cmp",
 		lazy = true,
 		event = "InsertEnter",
@@ -8,7 +8,6 @@ return {
 			"hrsh7th/cmp-path",
 		},
 		config = function()
-			-- See `:help cmp`
 			local cmp = require("cmp")
 
 			cmp.setup({
@@ -21,7 +20,6 @@ return {
 				mapping = cmp.mapping.preset.insert({
 					["<Tab>"] = cmp.mapping.select_next_item(),
 					["<S-Tab>"] = cmp.mapping.select_prev_item(),
-					-- Scroll the documentation window [b]ack / [f]orward
 					["<C-b>"] = cmp.mapping.scroll_docs(-4),
 					["<C-f>"] = cmp.mapping.scroll_docs(4),
 					["<CR>"] = cmp.mapping.confirm({ select = true }),

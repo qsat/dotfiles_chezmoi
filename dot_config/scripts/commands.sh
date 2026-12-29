@@ -91,7 +91,7 @@ alias sdc=sshdockercontainer
 
 
 # @args: $branch -- target branch name when show diff
-# @depended: [git, peco, vimdiff]
+# @depended: [git, fzf, vimdiff]
 function git-select() {
   branch=$1
   file="$(git diff $branch --name-only | sort | fzf)"

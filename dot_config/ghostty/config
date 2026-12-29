@@ -19,8 +19,6 @@ font-size = 16
 
 # 文字のレンダリング位置調整
 font-thicken = true
-# 完全に一致させるのは難しいため、必要に応じて以下の値を微調整してください
-# adjust-cell-width = 1
 adjust-cell-height = 1
 
 # [Colors]

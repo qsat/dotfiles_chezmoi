@@ -1,12 +1,11 @@
 # 補完キャッシュのパス
 zcompdump="$HOME/.zcompdump"
-# キャッシュが新しい（24時間以内）場合はスキャンをスキップして読み込む
 if [[ -s "$zcompdump" && (! -f "${zcompdump}.zwc" || "$zcompdump" -nt "${zcompdump}.zwc") ]]; then
-    # バックグラウンドでコンパイルして次回の起動を速くする
+    # コンパイルして次回の起動を速くする
     zcompile "$zcompdump"
 fi
 
-# compinit を高速に呼び出す
+# キャッシュが新しい（24時間以内）場合はスキャンをスキップして読み込む
 autoload -Uz compinit
 if [[ -n "$zcompdump"(#qN.m-1) ]]; then
     compinit -C -d "$zcompdump"

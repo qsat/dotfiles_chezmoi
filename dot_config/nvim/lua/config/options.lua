@@ -29,8 +29,8 @@ local options = {
 	scrolloff = 8,
 	inccommand = "split",
 	sidescrolloff = 8,
-	splitbelow = true, -- オンのとき、ウィンドウを横分割すると新しいウィンドウはカレントウィンドウの下に開かれる
-	splitright = true, -- オのとき、ウィンドウを縦分割すると新しいウィンドウはカレントウィンドウの右に開かれる
+	splitbelow = true,
+	splitright = true,
 	list = true,
 	listchars = { tab = "--", trail = "-", nbsp = "+" },
 	fillchars = { vert = " " },
@@ -50,9 +50,6 @@ vim.cmd([[
   let g:loaded_netrwPlugin = 1
 ]])
 
--- Highlight when yanking (copying) text
---  Try it with `yap` in normal mode
---  See `:help vim.hl.on_yank()`
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
