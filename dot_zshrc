@@ -1,24 +1,29 @@
-# 補完キャッシュのパス
-zcompdump="$HOME/.zcompdump"
-if [[ -s "$zcompdump" && (! -f "${zcompdump}.zwc" || "$zcompdump" -nt "${zcompdump}.zwc") ]]; then
-    # コンパイルして次回の起動を速くする
-    zcompile "$zcompdump"
-fi
+# Homebrew で入れたコマンドの補完（FPATH）も拾えるよう、compinit より先に読み込む
+eval "$(/opt/homebrew/bin/brew shellenv)"
+# zinit で入れた補完も同じ理由でここで登録する（zinit 自身が登録するのは compinit の後になる）
+fpath+=("$HOME/.local/share/zinit/completions")
 
-# キャッシュが新しい（24時間以内）場合はスキャンをスキップして読み込む
-autoload -Uz compinit
-if [[ -n "$zcompdump"(#qN.m-1) ]]; then
-    compinit -C -d "$zcompdump"
-else
-    compinit -d "$zcompdump"
-fi
+# 補完キャッシュが 24 時間以内ならスキャンを省き、古ければ作り直す
+() {
+  setopt localoptions extendedglob # (#q...) の判定に必要。ほかに影響しないようこの関数内だけで有効にする
+  local dump=$1
+  autoload -Uz compinit
+  if [[ -n "$dump"(#qN.m-1) ]]; then
+    compinit -C -d "$dump"
+  else
+    compinit -d "$dump"
+    touch "$dump" # 内容が同じだと compinit は書き直さないので、更新日時だけ進める
+  fi
+  # コンパイルして次回の起動を速くする
+  if [[ ! -f "$dump.zwc" || "$dump" -nt "$dump.zwc" ]]; then
+    zcompile "$dump"
+  fi
+} "$HOME/.zcompdump"
 
 if [ -f ~/.zshrc_secret ]; then
     source ~/.zshrc_secret
 fi
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
-  
 alias vim=nvim
 alias awsd='sudo docker run --rm -it -v ~/.aws:/root/.aws -v $PWD:/tmp amazon/aws-cli'
 # herdr-tools（ws）: cc で claude を herdr-core で起動し、今の端末で会話する（cc に続けた引数は claude に渡る）
@@ -37,7 +42,6 @@ export FZF_DEFAULT_OPTS='
   --color info:108,prompt:109,spinner:108,pointer:168,marker:168
 '
 
-export JDTLS_JVM_ARGS="-javaagent:$HOME/.local/share/nvim/mason/packages/jdtls/lombok.jar"
 export PATH=/usr/local/git/bin:$PATH
 
 #キーバインド

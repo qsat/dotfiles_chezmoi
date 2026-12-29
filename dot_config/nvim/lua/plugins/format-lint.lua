@@ -1,4 +1,49 @@
--- 整形は conform、診断は nvim-lint。JS / TS の診断だけは LSP の eslint（lsp.lua）が担当する。
+-- 整形は conform、診断は nvim-lint。JS / TS の診断だけは LSP の eslint / biome（lsp.lua）が担当する。
+
+-- biome.json があるプロジェクトでは Biome だけ、なければ指定の formatter を使う
+local function biome_or(...)
+	local formatters = { ... }
+	return function(bufnr)
+		if vim.fs.root(bufnr, { "biome.json", "biome.jsonc", ".biome.json", ".biome.jsonc" }) then
+			return { "biome-check" }
+		end
+		return formatters
+	end
+end
+
+-- archspec: ArchUnit のように、レイヤー間の依存ルールを検査する Ruby 用ツール
+local archspec = {
+	cmd = "bundle",
+	args = { "exec", "archspec", "check", "--format", "json" },
+	stdin = false,
+	stream = "both",
+	ignore_exitcode = true,
+	parser = function(output, bufnr)
+		local ok, result = pcall(vim.json.decode, output:match("\n?({.*})") or "")
+		if not ok then
+			-- Archspec.rb の書き間違いや gem の未導入に気づけるよう、先頭行に出す
+			return { { lnum = 0, col = 0, source = "archspec", message = vim.trim(output) } }
+		end
+		local file = vim.api.nvim_buf_get_name(bufnr)
+		local diagnostics = {}
+		for _, v in ipairs(result.violations) do
+			if vim.endswith(file, "/" .. v.path) then
+				table.insert(diagnostics, {
+					lnum = v.line - 1,
+					col = v.column - 1,
+					end_lnum = v.end_line - 1,
+					end_col = v.end_column - 1,
+					severity = vim.diagnostic.severity.WARN,
+					source = "archspec",
+					code = v.rule,
+					message = v.message .. " (" .. v.evidence .. ")",
+				})
+			end
+		end
+		return diagnostics
+	end,
+}
+
 return {
 	{
 		"stevearc/conform.nvim",
@@ -18,7 +63,8 @@ return {
 		opts = {
 			notify_on_error = false,
 			format_on_save = function(bufnr)
-				local disable_filetypes = { c = true, cpp = true }
+				-- java は jdtls（Eclipse 形式）でファイル全体が書き換わるので、保存時は整形しない
+				local disable_filetypes = { c = true, cpp = true, java = true }
 				return {
 					timeout_ms = 3000,
 					lsp_format = disable_filetypes[vim.bo[bufnr].filetype] and "never" or "fallback",
@@ -29,11 +75,11 @@ return {
 				yaml = { "yamlfmt" },
 				xml = { "xmlformatter" },
 				html = { "prettierd" },
-				json = { "prettierd" },
-				javascript = { "eslint_d", "prettierd", stop_after_first = false },
-				typescript = { "eslint_d", "prettierd", stop_after_first = false },
-				javascriptreact = { "eslint_d", "prettierd", stop_after_first = false },
-				typescriptreact = { "eslint_d", "prettierd", stop_after_first = false },
+				json = biome_or("prettierd"),
+				javascript = biome_or("eslint_d", "prettierd"),
+				typescript = biome_or("eslint_d", "prettierd"),
+				javascriptreact = biome_or("eslint_d", "prettierd"),
+				typescriptreact = biome_or("eslint_d", "prettierd"),
 			},
 		},
 	},
@@ -61,6 +107,19 @@ return {
 				group = vim.api.nvim_create_augroup("lint", { clear = true }),
 				callback = function()
 					lint.try_lint(nil, { filter = is_installed })
+				end,
+			})
+
+			-- Archspec.rb があるプロジェクトだけ。保存済みのファイルを読むので、開いたときと保存時に限る
+			lint.linters.archspec = archspec
+			vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
+				group = "lint",
+				pattern = "*.rb",
+				callback = function(ev)
+					local root = vim.fs.root(ev.buf, "Archspec.rb")
+					if root then
+						lint.try_lint("archspec", { cwd = root })
+					end
 				end,
 			})
 		end,
