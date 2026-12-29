@@ -1,8 +1,7 @@
 -- 有効にするサーバー。既定の cmd / filetypes / root 判定は nvim-lspconfig が持つ。
 --   tsc    … TypeScript 7 の `tsc --lsp`。node_modules/.bin → PATH の順に探される
 --   eslint … JS / TS の診断（整形は format-lint.lua の conform）
---   leanls … nvim-lspconfig に定義がないので lsp/leanls.lua に自前で置いている
-local servers = { "tsc", "eslint", "lua_ls", "leanls" }
+local servers = { "tsc", "eslint", "lua_ls" }
 
 local function jump(count)
 	return function()
@@ -90,7 +89,7 @@ return {
 			})
 
 			require("mason").setup()
-			-- tsc はプロジェクトのもの、leanls は elan 同梱のものを使うので mason では入れない
+			-- tsc はプロジェクトのものを使うので mason では入れない
 			require("mason-lspconfig").setup({ ensure_installed = { "lua_ls", "eslint" } })
 			vim.lsp.enable(servers)
 		end,

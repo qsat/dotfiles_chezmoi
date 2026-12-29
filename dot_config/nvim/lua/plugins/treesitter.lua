@@ -12,27 +12,6 @@ return {
 		local ts = require("nvim-treesitter")
 		ts.setup({})
 
-		-- Lean は nvim-treesitter 本体に同梱されていないので、文法とクエリを直接登録する。
-		-- queries はこのリポジトリの queries/ をそのまま使う。
-		-- install/update は内部で parsers モジュールを読み直すため、その直後に発火する
-		-- User TSUpdate でも登録し直さないと、この定義が消えてしまう。
-		local function register_lean()
-			require("nvim-treesitter.parsers").lean = {
-				install_info = {
-					url = "https://github.com/Julian/tree-sitter-lean",
-					revision = "259a2daf7a699cc047221f1e043e4d045fcd6be2",
-					queries = "queries",
-				},
-				tier = 3,
-			}
-		end
-		register_lean()
-		vim.api.nvim_create_autocmd("User", {
-			pattern = "TSUpdate",
-			group = vim.api.nvim_create_augroup("custom-treesitter-parsers", { clear = true }),
-			callback = register_lean,
-		})
-
 		local ensure_installed = {
 			"bash",
 			"c",
@@ -42,7 +21,6 @@ return {
 			"java",
 			"javascript",
 			"json",
-			"lean",
 			"lua",
 			"luadoc",
 			"markdown",

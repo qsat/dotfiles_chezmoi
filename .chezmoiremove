@@ -8,6 +8,7 @@
 .config/nvim/lua/statusline.lua
 .config/nvim/lua/custom
 .config/nvim/lua/kickstart
+.config/nvim/lsp/leanls.lua
 
 # ~/Library/Fonts に移したフォントの、ホーム直下に残る古いコピー
 RoundedMgen+1mNerdFont-Light.ttf
