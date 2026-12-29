@@ -20,8 +20,9 @@ if [[ -z "$target" ]]; then
   target=$(tmux display-message -p -c "$client" '#{window_id}')
 fi
 
+# ws のサイドバー（@ws_sidebar）は一覧を出しているだけなので移さない
 # 移す先を毎回「最後のペイン」にすると元の順のまま並び、1 回ごとに tiled にすると pane too small で失敗しない
-for p in $(tmux list-panes -s -t "$target" -F '#{window_id} #{pane_id}' | awk -v w="$target" '$1 != w {print $2}'); do
+for p in $(tmux list-panes -s -t "$target" -F '#{window_id} #{pane_id} #{@ws_sidebar}' | awk -v w="$target" '$1 != w && $3 == "" {print $2}'); do
   last=$(tmux list-panes -t "$target" -F '#{pane_id}' | tail -1)
   tmux join-pane -d -s "$p" -t "$last" && tmux select-layout -t "$target" tiled
 done
