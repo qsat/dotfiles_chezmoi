@@ -15,13 +15,6 @@ end
 local c = { fg = "#888888", bg = "#202020" }
 
 link({
-	SnacksDashboardDesc = "Yellow",
-	SnacksDashboardDir = "Grey",
-	SnacksDashboardFile = "Blue",
-	SnacksDashboardHeader = "Blue",
-	SnacksDashboardIcon = "Blue",
-	SnacksDashboardKey = "Green",
-	SnacksDashboardTitle = "RedItalic",
 	SnacksPicker = "Normal",
 	SnacksPickerBorder = "Grey",
 	SnacksPickerTitle = "Title",
@@ -44,7 +37,6 @@ set({
 
 	StatusLine = { fg = "#cccccc", bg = "#202020" },
 	StatusLineNC = { fg = "#505050", bg = "#202020" },
-	StatusLineFill = { fg = "#707070", bg = "#202020" },
 
 	SignColumn = { fg = "#707070", bg = "#202020" },
 

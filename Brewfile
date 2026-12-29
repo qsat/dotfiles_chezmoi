@@ -1,8 +1,6 @@
 tap "d-kuro/tap"
 tap "felixkratz/formulae"
-tap "instantclienttap/instantclient"
 tap "koekeishiya/formulae"
-tap "osx-cross/arm"
 tap "osx-cross/avr"
 brew "ack"
 brew "anyenv"

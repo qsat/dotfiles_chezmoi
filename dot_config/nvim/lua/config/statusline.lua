@@ -1,9 +1,8 @@
 vim.cmd([[
   " ファイル名表示
   set statusline=%y\ %{expand('%:p:h:t')}/%t
-  " " これ以降は右寄せ表示
+  " これ以降は右寄せ表示
   set statusline+=%=
-  " set statusline+=%{StatusDiagnostic()}
   "ファイルタイプ表示
   set statusline+=\ %{&fenc}
   " 現在行数/全行数

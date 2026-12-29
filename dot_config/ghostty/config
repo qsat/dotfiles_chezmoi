@@ -3,8 +3,6 @@ window-width = 200
 window-height = 60
 window-padding-x = 24
 window-padding-y = 24
-# background-opacity = 0.95
-# window-decoration = false
 # 閉じる・最小化・フルスクリーンボタンを隠す
 macos-window-buttons = hidden
 # タイトルバーも消す

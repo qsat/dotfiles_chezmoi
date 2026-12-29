@@ -64,16 +64,10 @@ return {
 			ts.install(missing)
 		end
 
-		-- ruby だけは treesitter のインデントが壊れがちなので従来どおり除外し、
-		-- 正規表現ベースの syntax も併用する。
-		local no_ts_indent = { ruby = true }
-		local also_vim_syntax = { ruby = true }
-
 		vim.api.nvim_create_autocmd("FileType", {
 			group = vim.api.nvim_create_augroup("custom-treesitter", { clear = true }),
 			callback = function(ev)
-				local ft = vim.bo[ev.buf].filetype
-				local lang = vim.treesitter.language.get_lang(ft)
+				local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
 				if not lang then
 					return
 				end
@@ -81,12 +75,7 @@ return {
 				if not pcall(vim.treesitter.start, ev.buf, lang) then
 					return
 				end
-				if also_vim_syntax[ft] then
-					vim.bo[ev.buf].syntax = "on"
-				end
-				if not no_ts_indent[ft] then
-					vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-				end
+				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 			end,
 		})
 	end,
