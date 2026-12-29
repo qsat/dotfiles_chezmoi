@@ -39,8 +39,7 @@ export FZF_DEFAULT_OPTS='
 '
 
 export JDTLS_JVM_ARGS="-javaagent:$HOME/.local/share/nvim/mason/packages/jdtls/lombok.jar"
-export ANDROID_HOME=/usr/local/share/android-sdk
-export PATH=/usr/local/git/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/tools:$PATH
+export PATH=/usr/local/git/bin:$PATH
 
 #キーバインド
 bindkey -v
