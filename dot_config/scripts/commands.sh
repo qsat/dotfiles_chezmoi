@@ -15,14 +15,14 @@ zle -N new-session-with-repo
 bindkey '^e' new-session-with-repo
 
 function fzf-z-search() {
-  # 1. コマンドラインに何か入力されている場合は、通常のEnterを実行して即終了
+  # 1. コマンドラインに何か入力されている場合は、通常の Ctrl+W（直前の単語を削除）
   if [[ -n "$BUFFER" ]]; then
-    zle .accept-line
+    zle backward-kill-word
     return
   fi
 
-  # 2. 以下は、完全に空の状態でEnterを押した時のみ実行される
-  zle -I 
+  # 2. 以下は、完全に空の状態で Ctrl+W を押した時のみ実行される
+  zle -I
   
   # SC2155対策: 変数の宣言と代入を分ける
   local res
@@ -44,9 +44,10 @@ bindkey "^w" fzf-z-search
 
 function fbr() {
   local branches branch
-  branches=$(git branch -a) &&
+  # git branch -a は今のブランチに "*" が付き、それが git checkout '*'（変更の破棄）になるので、名前だけを出す
+  branches=$(git for-each-ref --format='%(refname:short)' refs/heads refs/remotes) &&
   branch=$(echo "$branches" | fzf +m) &&
-  git checkout $(echo "$branch" | awk '{print $1}' | sed "s/.* //")
+  git checkout "$branch" -- # 末尾の -- で、ファイル指定ではなくブランチとして扱う
 }
 
 zle -N fbr
