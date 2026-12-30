@@ -45,6 +45,31 @@ local archspec = {
 }
 
 return {
+	-- conform と nvim-lint が使うツールを mason で入れる（未導入だと何もせずに飛ばすため）。
+	-- jsonlint / prettierd / eslint_d は Node、sqlfluff / yamllint / xmlformatter は Python、
+	-- goimports / yamlfmt は Go が必要
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		dependencies = { "williamboman/mason.nvim" },
+		opts = {
+			ensure_installed = {
+				-- formatter
+				"eslint_d",
+				"goimports",
+				"prettierd",
+				"stylua",
+				"xmlformatter",
+				"yamlfmt",
+				-- linter
+				"hadolint",
+				"jsonlint",
+				"shellcheck",
+				"sqlfluff",
+				"yamllint",
+			},
+		},
+	},
+
 	{
 		"stevearc/conform.nvim",
 		lazy = true,
@@ -71,6 +96,7 @@ return {
 				}
 			end,
 			formatters_by_ft = {
+				go = { "goimports" }, -- import の追加・削除と gofmt 相当の整形
 				lua = { "stylua" },
 				yaml = { "yamlfmt" },
 				xml = { "xmlformatter" },

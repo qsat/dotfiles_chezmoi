@@ -111,21 +111,7 @@ return {
 			{ "<leader>gy", "<cmd>GitLink<cr>", mode = { "n", "v" }, desc = "Yank git link" },
 			{ "<leader>gY", "<cmd>GitLink!<cr>", mode = { "n", "v" }, desc = "Open git link" },
 		},
-		opts = function()
-			-- GitHub Enterprise 用。github.com などの既定はプラグイン側が持っている。
-			local function ghe(kind)
-				return "https://ghe.misosiru.io/{_A.ORG}/{_A.REPO}/"
-					.. kind
-					.. "/{_A.REV}/{_A.FILE}?plain=1#L{_A.LSTART}"
-					.. "{(_A.LEND > _A.LSTART and ('-L' .. _A.LEND) or '')}"
-			end
-			return {
-				router = {
-					browse = { ["^ghe%.misosiru%.io"] = ghe("blob") },
-					blame = { ["^ghe%.misosiru%.io"] = ghe("blame") },
-				},
-			}
-		end,
+		opts = {}, -- :GitLink は setup() で登録されるので、空でも必要
 	},
 
 	{

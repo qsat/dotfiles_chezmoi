@@ -15,14 +15,14 @@ zle -N new-session-with-repo
 bindkey '^e' new-session-with-repo
 
 function fzf-z-search() {
-  # 1. コマンドラインに何か入力されている場合は、通常のEnterを実行して即終了
+  # 1. コマンドラインに何か入力されている場合は、通常の Ctrl+W（直前の単語を削除）
   if [[ -n "$BUFFER" ]]; then
-    zle .accept-line
+    zle backward-kill-word
     return
   fi
 
-  # 2. 以下は、完全に空の状態でEnterを押した時のみ実行される
-  zle -I 
+  # 2. 以下は、完全に空の状態で Ctrl+W を押した時のみ実行される
+  zle -I
   
   # SC2155対策: 変数の宣言と代入を分ける
   local res
@@ -44,9 +44,10 @@ bindkey "^w" fzf-z-search
 
 function fbr() {
   local branches branch
-  branches=$(git branch -a) &&
+  # git branch -a は今のブランチに "*" が付き、それが git checkout '*'（変更の破棄）になるので、名前だけを出す
+  branches=$(git for-each-ref --format='%(refname:short)' refs/heads refs/remotes) &&
   branch=$(echo "$branches" | fzf +m) &&
-  git checkout $(echo "$branch" | awk '{print $1}' | sed "s/.* //")
+  git checkout "$branch" -- # 末尾の -- で、ファイル指定ではなくブランチとして扱う
 }
 
 zle -N fbr
@@ -56,10 +57,12 @@ function fzf-select-history() {
     # 1. history -n -r 1 : 履歴を番号なし、逆順で取得
     # 2. sed : 行頭と行末の余計な空白を削除
     # 3. awk : 既に出現した行をスキップ（時系列を維持）
+    # shellcheck disable=SC2153 # LBUFFER は zle が用意する変数
     BUFFER=$(history -n -r 1 | \
              sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' | \
              awk '!a[$0]++' | \
              fzf --query "$LBUFFER" --reverse)
+    # shellcheck disable=SC2034 # CURSOR は zle が読む
     CURSOR=$#BUFFER
     zle reset-prompt
 }
@@ -67,7 +70,7 @@ zle -N fzf-select-history
 bindkey '^r' fzf-select-history
 
 function memo () {
-    vim --cmd 'cd ~/memos' ~/memos/`memof $1`
+    vim --cmd 'cd ~/memos' ~/memos/"$(memof "$1")"
 }
 
 function memos () {
@@ -75,12 +78,12 @@ function memos () {
 }
 
 function memof () {
-    echo `date +%F``echo $1 | sed 's/^\(.\)/-\1/'`.md
+    echo "$(date +%F)${1:+-$1}.md"
 }
 
 function sshdockercontainer() {
   docker ps --quiet
-  docker exec -it `docker ps --format "{{.Names}}" | fzf` bash
+  docker exec -it "$(docker ps --format "{{.Names}}" | fzf)" bash
 }
 
 alias sdc=sshdockercontainer
@@ -90,6 +93,6 @@ alias sdc=sshdockercontainer
 # @depended: [git, fzf, vimdiff]
 function git-select() {
   branch=$1
-  file="$(git diff $branch --name-only | sort | fzf)"
-  git difftool -t vimdiff $branch -- $file
+  file="$(git diff ${branch:+"$branch"} --name-only | sort | fzf)"
+  git difftool -t vimdiff ${branch:+"$branch"} -- ${file:+"$file"}
 }
