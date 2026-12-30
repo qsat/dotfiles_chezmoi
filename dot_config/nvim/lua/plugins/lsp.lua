@@ -6,7 +6,7 @@
 --              Rails アプリでは ruby-lsp-rails が自動で加わる（Gemfile への追記は不要）
 --              rubocop が Gemfile にあれば、その診断と整形も ruby-lsp が行う
 --   gopls … Go。mason が `go install` で入れるので Go 本体が必要（Brewfile の go）。
---           整形（gofmt 相当）は format-lint.lua の lsp_format = "fallback" で保存時に行う
+--           保存時の整形と import の整理は format-lint.lua の goimports が行う
 -- Java は java.lua で別に扱う
 local servers = { "tsc", "eslint", "biome", "lua_ls", "ruby_lsp", "gopls" }
 
