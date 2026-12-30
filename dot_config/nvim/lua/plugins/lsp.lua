@@ -5,8 +5,10 @@
 --   ruby_lsp … Ruby / Rails。プロジェクトの Ruby ごとに `gem install ruby-lsp` で入れる。
 --              Rails アプリでは ruby-lsp-rails が自動で加わる（Gemfile への追記は不要）
 --              rubocop が Gemfile にあれば、その診断と整形も ruby-lsp が行う
+--   gopls … Go。mason が `go install` で入れるので Go 本体が必要（Brewfile の go）。
+--           整形（gofmt 相当）は format-lint.lua の lsp_format = "fallback" で保存時に行う
 -- Java は java.lua で別に扱う
-local servers = { "tsc", "eslint", "biome", "lua_ls", "ruby_lsp" }
+local servers = { "tsc", "eslint", "biome", "lua_ls", "ruby_lsp", "gopls" }
 
 local function jump(count)
 	return function()
@@ -96,7 +98,7 @@ return {
 			require("mason").setup()
 			-- tsc と biome はプロジェクトのもの、ruby_lsp はプロジェクトの Ruby に合わせた gem を使うので mason では入れない
 			require("mason-lspconfig").setup({
-				ensure_installed = { "lua_ls", "eslint" },
+				ensure_installed = { "lua_ls", "eslint", "gopls" },
 				automatic_enable = { exclude = { "jdtls" } }, -- java.lua の nvim-java が起動する
 			})
 			vim.lsp.enable(servers)

@@ -18,6 +18,10 @@ return {
 			"css",
 			"diff",
 			"embedded_template", -- ERB
+			"go",
+			"gomod",
+			"gosum",
+			"gowork",
 			"html",
 			"java",
 			"javascript",
