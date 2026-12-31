@@ -1,0 +1,41 @@
+# Mac がなくても壊れた変更に気づけるようにする。chezmoi は "." で始まるこのディレクトリを適用しない
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: ShellCheck
+        run: >-
+          shellcheck
+          dot_config/scripts/commands.sh
+          dot_config/scripts/executable_tmux-join-windows.sh
+          dot_claude/executable_statusline.sh
+
+      # ShellCheck は zsh に対応しないので、zsh が読むファイルは構文だけ確かめる
+      - name: zsh syntax
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zsh
+          for f in dot_zshrc executable_dot_yabairc \
+            dot_config/scripts/commands.sh dot_config/scripts/executable_tmux.sh; do
+            zsh -n "$f"
+          done
+
+      - name: chezmoi apply
+        run: |
+          sudo snap install chezmoi --classic
+          dest=$(mktemp -d)
+          export HOME="$dest"
+          /snap/bin/chezmoi --source "$GITHUB_WORKSPACE" --destination "$dest" --no-tty apply
+          /snap/bin/chezmoi --source "$GITHUB_WORKSPACE" --destination "$dest" --no-tty verify

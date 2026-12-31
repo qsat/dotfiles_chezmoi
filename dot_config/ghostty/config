@@ -3,8 +3,6 @@ window-width = 200
 window-height = 60
 window-padding-x = 24
 window-padding-y = 24
-# background-opacity = 0.95
-# window-decoration = false
 # 閉じる・最小化・フルスクリーンボタンを隠す
 macos-window-buttons = hidden
 # タイトルバーも消す
@@ -19,10 +17,8 @@ font-style = "Light"
 font-style-bold = "Regular"
 font-size = 16
 
-# 文字のレンダリング位置調整 (Alacrittyのoffsetに近い設定)
+# 文字のレンダリング位置調整
 font-thicken = true
-# 完全に一致させるのは難しいため、必要に応じて以下の値を微調整してください
-# adjust-cell-width = 1
 adjust-cell-height = 1
 
 # [Colors]
