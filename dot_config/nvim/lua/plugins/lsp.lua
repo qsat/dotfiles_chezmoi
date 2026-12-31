@@ -9,7 +9,10 @@
 --           保存時の整形と import の整理は format-lint.lua の goimports が行う
 --   quint … Quint。nvim-lspconfig に定義が無いので lsp/quint.lua に置く
 -- Java は java.lua で別に扱う
-local servers = { "tsc", "eslint", "biome", "lua_ls", "ruby_lsp", "gopls", "quint" }
+local servers = { "tsc", "eslint", "biome", "lua_ls", "gopls", "quint" }
+if vim.fn.executable("ruby-lsp") == 1 then
+	table.insert(servers, "ruby_lsp")
+end
 
 local function jump(count)
 	return function()

@@ -2,7 +2,10 @@ return {
 	{
 		"folke/noice.nvim",
 		event = "VeryLazy",
-		opts = {},
+		opts = {
+			-- 進捗のアイコンが動くたびに画面全体が描き直され、LSP の読み込み中にカーソルがちらつく
+			lsp = { progress = { enabled = false } },
+		},
 		dependencies = {
 			"MunifTanjim/nui.nvim",
 			"rcarriga/nvim-notify",
